@@ -108,6 +108,10 @@ To support additional file types:
 - PDF conversion quality depends on the source document structure
 - Complex formatting in DOCX files may not be fully preserved
 
+## Author
+
+Created by **Ayad Zakaria** - A lightweight, efficient solution for document conversion needs.
+
 ## License
 
 This project is open source and available under the MIT License.
