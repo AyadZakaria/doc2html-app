@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doc2HTML Converter</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/mammoth@1.6.0/mammoth.browser.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <style>
+        .drop-zone {
+            border: 2px dashed #cbd5e1;
+            transition: all 0.3s ease;
+        }
+        .drop-zone.dragover {
+            border-color: #3b82f6;
+            background-color: #eff6ff;
+        }
+        .preview-container {
+            max-height: 500px;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <div class="container mx-auto px-4 py-8">
+        <!-- Header -->
+        <header class="text-center mb-8">
+            <h1 class="text-4xl font-bold text-gray-800 mb-2">Doc2HTML Converter</h1>
+            <p class="text-gray-600">Convert DOCX and PDF files to clean HTML</p>
+        </header>
+
+        <!-- Main Content -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- Upload Section -->
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-xl font-semibold text-gray-800 mb-4">Upload File</h2>
+                
+                <!-- Drop Zone -->
+                <div id="dropZone" class="drop-zone rounded-lg p-8 text-center mb-4 cursor-pointer">
+                    <div class="mb-4">
+                        <svg class="mx-auto h-12 w-12 text-gray-400" stroke="currentColor" fill="none" viewBox="0 0 48 48">
+                            <path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </div>
+                    <p class="text-gray-600 mb-2">Drag and drop your file here, or click to browse</p>
+                    <p class="text-sm text-gray-500">Supports DOCX and PDF files (up to 10MB)</p>
+                </div>
+
+                <!-- File Input -->
+                <input type="file" id="fileInput" accept=".docx,.pdf" class="hidden">
+                
+                <!-- Upload Button -->
+                <button id="uploadBtn" class="w-full bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700 transition-colors">
+                    Choose File
+                </button>
+
+                <!-- Processing Indicator -->
+                <div id="processingIndicator" class="hidden mt-4 text-center">
+                    <div class="inline-flex items-center">
+                        <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-blue-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                        </svg>
+                        <span class="text-blue-600">Processing...</span>
+                    </div>
+                </div>
+
+                <!-- File Info -->
+                <div id="fileInfo" class="hidden mt-4 p-3 bg-gray-100 rounded-lg">
+                    <p class="text-sm text-gray-600">
+                        <span class="font-medium">File:</span> <span id="fileName"></span>
+                    </p>
+                    <p class="text-sm text-gray-600">
+                        <span class="font-medium">Size:</span> <span id="fileSize"></span>
+                    </p>
+                </div>
+
+                <!-- Error Display -->
+                <div id="errorDisplay" class="hidden mt-4 p-3 bg-red-100 border border-red-400 text-red-700 rounded-lg">
+                    <p id="errorMessage"></p>
+                </div>
+            </div>
+
+            <!-- Preview Section -->
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h2 class="text-xl font-semibold text-gray-800">HTML Preview</h2>
+                    <div class="space-x-2">
+                        <button id="copyBtn" class="hidden bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition-colors">
+                            Copy HTML
+                        </button>
+                        <button id="downloadBtn" class="hidden bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700 transition-colors">
+                            Download
+                        </button>
+                        <button id="clearBtn" class="hidden bg-gray-600 text-white px-4 py-2 rounded-lg hover:bg-gray-700 transition-colors">
+                            Clear
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Preview Container -->
+                <div id="previewContainer" class="preview-container border border-gray-200 rounded-lg p-4 bg-gray-50 min-h-96">
+                    <p class="text-gray-500 text-center">Upload a file to see the HTML preview here</p>
+                </div>
+
+                <!-- HTML Code Display -->
+                <div id="htmlCodeContainer" class="hidden mt-4">
+                    <h3 class="text-lg font-medium text-gray-800 mb-2">Generated HTML Code</h3>
+                    <pre id="htmlCode" class="bg-gray-900 text-green-400 p-4 rounded-lg overflow-x-auto text-sm"></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
